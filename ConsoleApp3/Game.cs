@@ -17,7 +17,10 @@
 
             File.WriteAllText(logFile, "Cat and Mouse\n\nCat Mouse Distance\n------------------\n");
         }
-
+        /// <summary>
+        /// ///
+        /// </summary>
+        /// <param name="command"></param>
         public void ProcessCommand(string command)
         {
             command = command.Trim();
