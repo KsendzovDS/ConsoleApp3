@@ -1,23 +1,28 @@
    16
 M         7
 M        -5
+D		  12
 P
 C         6
+D		  9
 M        -7
 P
 C         6
 P
 M         4
+D		  32
 M         6
 C         0
 P
 M         0
 M         6
+D		  21
 P
 C        -1
 P
 C         1
 C         4
+D		  2
 P
 M        -4
 P

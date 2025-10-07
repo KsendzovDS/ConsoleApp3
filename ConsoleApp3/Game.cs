@@ -5,6 +5,9 @@
         private bool caught = false;
         public Player Cat { get; private set; }
         public Player Mouse { get; private set; }
+        
+        public Player Dog {get; private set; }
+
         private int totalCells;
         private string logFile;
 
@@ -14,13 +17,11 @@
             logFile = logFilePath;
             Cat = new Player("Cat");
             Mouse = new Player("Mouse");
+            Dog = new Player("Dog");
 
             File.WriteAllText(logFile, "Cat and Mouse\n\nCat Mouse Distance\n------------------\n");
         }
-        /// <summary>
-        /// ///
-        /// </summary>
-        /// <param name="command"></param>
+
         public void ProcessCommand(string command)
         {
             command = command.Trim();
@@ -48,11 +49,12 @@
         {
             string catPos = Cat.State == PlayerState.InGame ? Cat.Position.ToString() : "??";
             string mousePos = Mouse.State == PlayerState.InGame ? Mouse.Position.ToString() : "??";
+            string dogPos = Dog.State == PlayerState.InGame ? Dog.Position.ToString() : "??";
             string distance = (Cat.State == PlayerState.InGame && Mouse.State == PlayerState.InGame && !caught)
     ? CalculateDistance().ToString()
     : "";
 
-            File.AppendAllText(logFile, $"{catPos}     {mousePos}      {distance}\n");
+            File.AppendAllText(logFile, $"{catPos}     {mousePos}    {dogPos}    {distance}\n");
 
         }
 
@@ -70,12 +72,17 @@
             {
                 Cat.State = PlayerState.Winner;
                 Mouse.State = PlayerState.Loser;
+                caught = true;
+                File.AppendAllText(logFile, $"Кот словил мышь");
+                return;
+            }
 
-                File.AppendAllText(logFile, "------------------\n\n");
-                File.AppendAllText(logFile, $"Distance traveled:   Mouse    Cat\n                      {Mouse.DistanceTraveled}       {Cat.DistanceTraveled}\n\n");
-                File.AppendAllText(logFile, $"Mouse caught at: {Mouse.Position}\n");
-
-                caught = true; 
+            if (Dog.State == PlayerState.InGame && Cat.State == PlayerState.InGame && Dog.Position == Cat.Position);
+            {
+                Dog.State = PlayerState.Winner;
+                Cat.State = PlayerState.Loser;
+                caught = true;
+                File.AppendAllText(logFile, $"Собака словила Кота");
             }
         }
 
@@ -85,7 +92,7 @@
             if (!caught) 
             {
                 File.AppendAllText(logFile, "------------------\n\n");
-                File.AppendAllText(logFile, $"Distance traveled:   Mouse    Cat\n                      {Mouse.DistanceTraveled}       {Cat.DistanceTraveled}\n\n");
+                File.AppendAllText(logFile, $"Distance traveled:   Mouse    Cat     Dog\n                      {Mouse.DistanceTraveled}       {Cat.DistanceTraveled}\n\n");
                 File.AppendAllText(logFile, "Mouse evaded Cat\n");
             }
         }
