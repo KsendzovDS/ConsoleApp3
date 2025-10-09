@@ -7,7 +7,7 @@ M        -1
 P
 M         3
 P
-M  s       0
+M         0
 P
 C         3
 D		  3
